@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - 没有这个域名喵？🐾 | rimineko.top</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #5f4252;
+      --ink-soft: #8e6c7e;
+      --pink: #ff7eb3;
+      --pink-deep: #ff5d9e;
+      --card-border: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: "Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 24px 16px 56px;
+    }
+
+    /* 动态梦幻背景 */
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background: linear-gradient(135deg, #ffe5f1 0%, #fff4e6 33%, #e5f6ff 66%, #f4e6ff 100%);
+      background-size: 280% 280%;
+      animation: gradientFlow 16s ease-in-out infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+      animation: blobFloat 18s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 42vmax;
+      height: 42vmax;
+      top: -12vmax;
+      left: -10vmax;
+      background: radial-gradient(circle, #ffc2df, transparent 70%);
+    }
+
+    .blob-2 {
+      width: 38vmax;
+      height: 38vmax;
+      right: -8vmax;
+      top: 18vh;
+      background: radial-gradient(circle, #bde9ff, transparent 70%);
+      animation-delay: -6s;
+    }
+
+    .blob-3 {
+      width: 36vmax;
+      height: 36vmax;
+      bottom: -12vmax;
+      left: 26vw;
+      background: radial-gradient(circle, #ffe1bd, transparent 70%);
+      animation-delay: -11s;
+    }
+
+    @keyframes blobFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(4vmax, -3vmax) scale(1.12); }
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 主卡片舞台 */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      max-width: 480px;
+      padding: 28px 24px 30px;
+      border-radius: 32px;
+      background: rgba(255, 252, 254, 0.74);
+      border: 2.5px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(255, 130, 178, 0.22);
+      gap: 12px;
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #ffe3f0;
+      color: var(--pink-deep);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    /* 气泡 */
+    .speech-bubble {
+      position: relative;
+      padding: 12px 22px;
+      margin-top: 4px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 2.5px solid #ffc2dc;
+      color: var(--pink-deep);
+      font-family: "ZCOOL KuaiLe", "Nunito", "PingFang SC", sans-serif;
+      font-size: clamp(22px, 5.5vw, 28px);
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 24px rgba(255, 130, 178, 0.18);
+      animation: bubbleBob 3.2s ease-in-out infinite;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 16px;
+      height: 16px;
+      background: #ffffff;
+      border-right: 2.5px solid #ffc2dc;
+      border-bottom: 2.5px solid #ffc2dc;
+      transform: translateX(-50%) rotate(45deg);
+      border-bottom-right-radius: 4px;
+    }
+
+    @keyframes bubbleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* 歪头疑惑的小猫 */
+    .cat-button {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin-top: 4px;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-button:hover {
+      transform: scale(1.04);
+    }
+
+    .kawaii-cat {
+      display: block;
+      width: clamp(190px, 50vw, 236px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .cat-whole {
+      transform-origin: 130px 215px;
+      animation: catBreathe 3.4s ease-in-out infinite;
+    }
+
+    .cat-head {
+      transform-origin: 130px 145px;
+      transform: rotate(-7deg);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-button:hover .cat-head {
+      transform: rotate(5deg);
+    }
+
+    .cat-tail {
+      transform-origin: 185px 190px;
+      animation: tailWag 2.8s ease-in-out infinite;
+    }
+
+    .question-mark {
+      transform-origin: 215px 52px;
+      animation: qFloat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.022) scaleX(0.99); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes qFloat {
+      0%, 100% { transform: translateY(0) rotate(8deg); }
+      50% { transform: translateY(-7px) rotate(14deg); }
+    }
+
+    .eyes-happy,
+    .mouth-meow {
+      display: none;
+    }
+
+    .eyes-open {
+      transition: transform 0.09s ease;
+    }
+
+    .cat-button.blinking .eyes-open {
+      transform-origin: 130px 102px;
+      transform: scaleY(0.12);
+    }
+
+    .cat-button.meowing .cat-whole {
+      animation: catSquish 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cat-button.meowing .eyes-open,
+    .cat-button.meowing .mouth-normal {
+      display: none;
+    }
+
+    .cat-button.meowing .eyes-happy,
+    .cat-button.meowing .mouth-meow {
+      display: block;
+    }
+
+    @keyframes catSquish {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.09, 0.89) translateY(7px); }
+      65% { transform: scale(0.96, 1.06) translateY(-8px); }
+      100% { transform: scale(1, 1); }
+    }
+
+    .prompt-text {
+      font-size: clamp(16px, 4vw, 19px);
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .lost-path {
+      max-width: 100%;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 227, 240, 0.55);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 返回主站按钮 */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff85b8, #ff5d9e);
+      box-shadow: 0 10px 24px rgba(255, 93, 158, 0.34);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 30px rgba(255, 93, 158, 0.44);
+    }
+
+    .home-btn:active {
+      transform: scale(0.96);
+    }
+
+    .footer-note {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(6px);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <span class="code-badge">🐾 404 NOT FOUND</span>
+
+    <div class="speech-bubble" id="speechText">没有这个域名喵？</div>
+
+    <button id="catButton" class="cat-button" type="button" aria-label="疑惑的小猫咪" title="喵？">
+      <svg class="kawaii-cat" viewBox="0 0 260 250" width="236" height="226" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="furGrad" cx="45%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="75%" stop-color="#fff7fb" />
+            <stop offset="100%" stop-color="#ffe7f0" />
+          </radialGradient>
+          <linearGradient id="earInner" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffb3cf" />
+            <stop offset="100%" stop-color="#ff85b3" />
+          </linearGradient>
+          <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff7aa8" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#ff7aa8" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff7eb3" />
+            <stop offset="100%" stop-color="#ff99c8" />
+          </linearGradient>
+          <radialGradient id="bellGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fff3a8" />
+            <stop offset="60%" stop-color="#ffd166" />
+            <stop offset="100%" stop-color="#f4a261" />
+          </radialGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#ff8fb8" flood-opacity="0.28" />
+          </filter>
+        </defs>
+
+        <!-- 头顶小问号 -->
+        <g class="question-mark">
+          <text x="206" y="64" font-size="38" font-weight="800" fill="#ff5d9e" stroke="#ffffff" stroke-width="5" paint-order="stroke" font-family="ZCOOL KuaiLe, Nunito, sans-serif">?</text>
+        </g>
+
+        <ellipse cx="130" cy="226" rx="76" ry="14" fill="rgba(255, 143, 184, 0.28)" />
+
+        <g class="cat-tail">
+          <path d="M 185 196 C 228 192, 242 152, 224 134 C 213 123, 198 134, 206 147 C 212 157, 202 175, 180 179 Z" fill="url(#furGrad)" stroke="#6d4c5b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <g class="cat-whole" filter="url(#softShadow)">
+          <path d="M 66 154 C 58 192, 74 222, 130 222 C 186 222, 202 192, 194 154 C 188 128, 72 128, 66 154 Z" fill="url(#furGrad)" stroke="#6d4c5b" stroke-width="4" stroke-linejoin="round" />
+          <ellipse cx="130" cy="186" rx="34" ry="26" fill="#fff0f6" opacity="0.85" />
+
+          <path d="M 86 151 Q 130 166 174 151" fill="none" stroke="url(#collarGrad)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="130" cy="166" r="10.5" fill="url(#bellGrad)" stroke="#6d4c5b" stroke-width="3" />
+          <circle cx="130" cy="168" r="2.4" fill="#6d4c5b" />
+          <line x1="130" y1="170.5" x2="130" y2="176" stroke="#6d4c5b" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="126.5" cy="162" r="2.2" fill="#ffffff" opacity="0.85" />
+
+          <g>
+            <ellipse cx="96" cy="212" rx="18" ry="12" fill="#ffffff" stroke="#6d4c5b" stroke-width="3.6" />
+            <ellipse cx="164" cy="212" rx="18" ry="12" fill="#ffffff" stroke="#6d4c5b" stroke-width="3.6" />
+            <circle cx="96" cy="213" r="4" fill="#ffa8c9" />
+            <circle cx="89" cy="208" r="2.1" fill="#ffa8c9" />
+            <circle cx="96" cy="206" r="2.1" fill="#ffa8c9" />
+            <circle cx="103" cy="208" r="2.1" fill="#ffa8c9" />
+            <circle cx="164" cy="213" r="4" fill="#ffa8c9" />
+            <circle cx="157" cy="208" r="2.1" fill="#ffa8c9" />
+            <circle cx="164" cy="206" r="2.1" fill="#ffa8c9" />
+            <circle cx="171" cy="208" r="2.1" fill="#ffa8c9" />
+          </g>
+
+          <g class="cat-head">
+            <path d="M 70 84 L 58 34 Q 56 24 66 28 L 106 54 Z" fill="url(#furGrad)" stroke="#6d4c5b" stroke-width="4" stroke-linejoin="round" />
+            <path d="M 72 74 L 66 42 L 94 58 Z" fill="url(#earInner)" />
+            <path d="M 190 84 L 202 34 Q 204 24 194 28 L 154 54 Z" fill="url(#furGrad)" stroke="#6d4c5b" stroke-width="4" stroke-linejoin="round" />
+            <path d="M 188 74 L 194 42 L 166 58 Z" fill="url(#earInner)" />
+
+            <ellipse cx="130" cy="104" rx="70" ry="56" fill="url(#furGrad)" stroke="#6d4c5b" stroke-width="4" />
+
+            <path d="M 118 55 Q 116 64 119 68" stroke="#f7b7d2" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d="M 130 52 Q 130 63 130 70" stroke="#f7b7d2" stroke-width="4.5" stroke-linecap="round" fill="none" />
+            <path d="M 142 55 Q 144 64 141 68" stroke="#f7b7d2" stroke-width="4" stroke-linecap="round" fill="none" />
+
+            <ellipse cx="82" cy="116" rx="15" ry="9" fill="url(#blushGrad)" />
+            <ellipse cx="178" cy="116" rx="15" ry="9" fill="url(#blushGrad)" />
+
+            <!-- 疑惑豆豆眼（一大一小更有萌系困惑感） -->
+            <g class="eyes-open">
+              <ellipse cx="101" cy="102" rx="11.5" ry="13" fill="#4a3140" />
+              <circle cx="97.5" cy="97.5" r="4.2" fill="#ffffff" />
+              <circle cx="105" cy="107" r="2.1" fill="#ffffff" opacity="0.9" />
+
+              <ellipse cx="159" cy="102" rx="10" ry="11.5" fill="#4a3140" />
+              <circle cx="156" cy="98" r="3.6" fill="#ffffff" />
+              <circle cx="162.5" cy="106.5" r="1.8" fill="#ffffff" opacity="0.9" />
+            </g>
+
+            <g class="eyes-happy">
+              <path d="M 88 104 Q 101 90 114 104" fill="none" stroke="#4a3140" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M 146 104 Q 159 90 172 104" fill="none" stroke="#4a3140" stroke-width="4.5" stroke-linecap="round" />
+            </g>
+
+            <path d="M 126 112 Q 130 109 134 112 L 130 116.5 Z" fill="#ff7aa8" />
+
+            <!-- 疑惑小嘴 -->
+            <g class="mouth-normal">
+              <path d="M 121 121 Q 125.5 126 130 120.5 Q 134.5 126 139 121" fill="none" stroke="#6d4c5b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <g class="mouth-meow">
+              <path d="M 121 118 Q 130 115 139 118 Q 139 134 130 134 Q 121 134 121 118 Z" fill="#ff7aa8" stroke="#6d4c5b" stroke-width="3" stroke-linejoin="round" />
+              <ellipse cx="130" cy="129.5" rx="5.5" ry="3" fill="#ffb3cf" />
+            </g>
+
+            <g stroke="#8a6778" stroke-width="2.6" stroke-linecap="round">
+              <line x1="64" y1="106" x2="40" y2="101" />
+              <line x1="62" y1="115" x2="38" y2="117" />
+              <line x1="66" y1="124" x2="44" y2="131" />
+              <line x1="196" y1="106" x2="220" y2="101" />
+              <line x1="198" y1="115" x2="222" y2="117" />
+              <line x1="194" y1="124" x2="216" y2="131" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </button>
+
+    <p class="prompt-text">要让我帮你返回主站吗？</p>
+    <div id="lostPath" class="lost-path"></div>
+
+    <div class="actions">
+      <a class="home-btn" href="https://rimineko.top">
+        <span>🐾</span>
+        <span>好呀，带我回主站</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer-note">
+    <span>rimineko.top</span>
+    <span>·</span>
+    <span>ฅ^•ﻌ•^ฅ</span>
+  </footer>
+
+  <script>
+    (() => {
+      // 显示当前迷路路径
+      const lostPathEl = document.getElementById("lostPath");
+      const currentPath = decodeURIComponent(window.location.pathname || "/");
+      lostPathEl.textContent = `当前路径：${currentPath}`;
+
+      const catButton = document.getElementById("catButton");
+      const speechText = document.getElementById("speechText");
+      const lines = [
+        "没有这个域名喵？",
+        "喵呜？这里是空地喵...",
+        "点下面按钮带你回家喵~"
+      ];
+      let lineIndex = 0;
+      let meowTimer = null;
+      let audioCtx = null;
+
+      function playMeow() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const duration = 0.4;
+        const baseFreq = 640 + (Math.random() * 45 - 20);
+
+        const osc = audioCtx.createOscillator();
+        osc.type = "triangle";
+        // 尾音略微上扬，带一点疑惑的“喵？”
+        osc.frequency.setValueAtTime(baseFreq * 0.85, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.42, now + duration);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.setValueAtTime(2.5, now);
+        filter.frequency.setValueAtTime(1200, now);
+        filter.frequency.exponentialRampToValueAtTime(2100, now + duration);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.2, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      catButton.addEventListener("click", () => {
+        catButton.classList.remove("meowing");
+        void catButton.offsetWidth;
+        catButton.classList.add("meowing");
+        clearTimeout(meowTimer);
+        meowTimer = setTimeout(() => catButton.classList.remove("meowing"), 500);
+
+        lineIndex = (lineIndex + 1) % lines.length;
+        speechText.textContent = lines[lineIndex];
+        playMeow();
+      });
+
+      // 自动眨眼
+      function scheduleBlink() {
+        setTimeout(() => {
+          if (!catButton.classList.contains("meowing")) {
+            catButton.classList.add("blinking");
+            setTimeout(() => catButton.classList.remove("blinking"), 130);
+          }
+          scheduleBlink();
+        }, 2600 + Math.random() * 3200);
+      }
+      scheduleBlink();
+
+      // 动态 Canvas 背景
+      const canvas = document.getElementById("bgCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      const items = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createItem(randomY = false) {
+        const types = ["petal", "star", "paw"];
+        const type = types[Math.floor(Math.random() * types.length)];
+        return {
+          type,
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -24,
+          size: type === "paw" ? 10 + Math.random() * 6 : 6 + Math.random() * 7,
+          speedY: 0.35 + Math.random() * 0.7,
+          speedX: Math.random() * 0.45 - 0.22,
+          swayPhase: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.015,
+          alpha: 0.25 + Math.random() * 0.35
+        };
+      }
+
+      function animate(t) {
+        ctx.clearRect(0, 0, width, height);
+        for (const item of items) {
+          item.y += item.speedY;
+          item.x += item.speedX + Math.sin(t * 0.001 + item.swayPhase) * 0.3;
+          item.angle += item.rotSpeed;
+          if (item.y > height + 30) Object.assign(item, createItem(false));
+          if (item.x < -30) item.x = width + 25;
+          if (item.x > width + 30) item.x = -25;
+
+          ctx.save();
+          ctx.translate(item.x, item.y);
+          ctx.rotate(item.angle);
+          if (item.type === "petal") {
+            ctx.fillStyle = `rgba(255, 166, 201, ${item.alpha})`;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, item.size, item.size * 0.58, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (item.type === "star") {
+            ctx.fillStyle = `rgba(255, 214, 128, ${item.alpha + 0.1})`;
+            ctx.beginPath();
+            const r = item.size;
+            for (let i = 0; i < 4; i++) {
+              const a = (i * Math.PI) / 2;
+              ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+              ctx.lineTo(Math.cos(a + Math.PI / 4) * (r * 0.36), Math.sin(a + Math.PI / 4) * (r * 0.36));
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            const r = item.size * 0.42;
+            ctx.fillStyle = `rgba(255, 143, 184, ${item.alpha * 0.85})`;
+            ctx.beginPath();
+            ctx.ellipse(0, r * 0.5, r * 1.05, r * 0.82, 0, 0, Math.PI * 2);
+            ctx.fill();
+            [[-r * 0.95, -r * 0.45], [-r * 0.34, -r * 0.92], [r * 0.34, -r * 0.92], [r * 0.95, -r * 0.45]].forEach(([tx, ty]) => {
+              ctx.beginPath();
+              ctx.arc(tx, ty, r * 0.36, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      const count = Math.min(28, Math.max(16, Math.floor(width / 48)));
+      for (let i = 0; i < count; i++) items.push(createItem(true));
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
