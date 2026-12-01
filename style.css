@@ -1,0 +1,745 @@
+:root {
+  --ink: #5f4252;
+  --ink-soft: #8e6c7e;
+  --pink: #ff7eb3;
+  --pink-deep: #ff5d9e;
+  --pink-soft: #ffd6e8;
+  --peach: #ffd8be;
+  --sky: #bce7ff;
+  --mint: #c7f7e6;
+  --lavender: #e4d4ff;
+  --cream: #fff9fc;
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-border: rgba(255, 255, 255, 0.9);
+  --shadow-soft: 0 16px 40px rgba(255, 130, 178, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  font-family: "Nunito", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  user-select: none;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 24px 16px 56px;
+}
+
+/* ===== 动态梦幻背景 ===== */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: linear-gradient(135deg, #ffe5f1 0%, #fff4e6 33%, #e5f6ff 66%, #f4e6ff 100%);
+  background-size: 280% 280%;
+  animation: gradientFlow 16s ease-in-out infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: blobFloat 18s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+  width: 42vmax;
+  height: 42vmax;
+  top: -12vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, #ffc2df, transparent 70%);
+}
+
+.blob-2 {
+  width: 38vmax;
+  height: 38vmax;
+  right: -8vmax;
+  top: 18vh;
+  background: radial-gradient(circle, #bde9ff, transparent 70%);
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 36vmax;
+  height: 36vmax;
+  bottom: -12vmax;
+  left: 26vw;
+  background: radial-gradient(circle, #ffe1bd, transparent 70%);
+  animation-delay: -11s;
+}
+
+@keyframes blobFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(4vmax, -3vmax) scale(1.12);
+  }
+}
+
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ===== 右上角按钮 ===== */
+.top-controls {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 2px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 130, 178, 0.16);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.2s;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 24px rgba(255, 130, 178, 0.24);
+}
+
+.pill-btn:active {
+  transform: scale(0.95);
+}
+
+.pill-btn.muted {
+  opacity: 0.68;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== 主舞台 ===== */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 560px;
+  gap: 16px;
+}
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: gentleFloat 4.8s ease-in-out infinite;
+}
+
+.hero-title {
+  font-family: "ZCOOL KuaiLe", "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(28px, 6.5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--pink-deep);
+  text-shadow:
+    0 3px 0 #ffffff,
+    0 -2px 0 #ffffff,
+    3px 0 0 #ffffff,
+    -3px 0 0 #ffffff,
+    0 10px 24px rgba(255, 110, 165, 0.28);
+  line-height: 1.3;
+}
+
+.hero-sub {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--ink-soft);
+  font-size: clamp(13px, 3vw, 15px);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 143, 184, 0.14);
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ===== 猫咪互动区 ===== */
+.cat-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.speech-bubble {
+  position: relative;
+  min-height: 44px;
+  max-width: min(320px, 86vw);
+  padding: 10px 20px;
+  margin-bottom: 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2.5px solid #ffc2dc;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(255, 130, 178, 0.2);
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border-right: 2.5px solid #ffc2dc;
+  border-bottom: 2.5px solid #ffc2dc;
+  transform: translateX(-50%) rotate(45deg);
+  border-bottom-right-radius: 4px;
+}
+
+.speech-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cat-button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cat-button:hover {
+  transform: scale(1.035);
+}
+
+.cat-button:focus-visible {
+  filter: drop-shadow(0 0 14px rgba(255, 110, 165, 0.65));
+}
+
+.kawaii-cat {
+  display: block;
+  width: clamp(210px, 56vw, 276px);
+  height: auto;
+  overflow: visible;
+}
+
+/* 猫咪待机呼吸 & 摇尾巴 & 眨眼 */
+.cat-whole {
+  transform-origin: 130px 215px;
+  animation: catBreathe 3.4s ease-in-out infinite;
+}
+
+@keyframes catBreathe {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(1.022) scaleX(0.99);
+  }
+}
+
+.cat-tail {
+  transform-origin: 185px 190px;
+  animation: tailWag 2.8s ease-in-out infinite;
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+.ear-left {
+  transform-origin: 85px 68px;
+  transition: transform 0.2s ease;
+}
+
+.ear-right {
+  transform-origin: 175px 68px;
+  transition: transform 0.2s ease;
+}
+
+.cat-button:hover .ear-left {
+  transform: rotate(-6deg);
+}
+
+.cat-button:hover .ear-right {
+  transform: rotate(6deg);
+}
+
+.eyes-happy,
+.mouth-meow {
+  display: none;
+}
+
+/* 眨眼状态 */
+.cat-button.blinking .eyes-open {
+  transform-origin: 130px 102px;
+  transform: scaleY(0.12);
+}
+
+.eyes-open {
+  transition: transform 0.09s ease;
+}
+
+/* 被戳喵叫状态 */
+.cat-button.meowing .cat-whole {
+  animation: catSquish 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cat-button.meowing .ear-left {
+  transform: rotate(-14deg);
+}
+
+.cat-button.meowing .ear-right {
+  transform: rotate(14deg);
+}
+
+.cat-button.meowing .eyes-open,
+.cat-button.meowing .mouth-normal {
+  display: none;
+}
+
+.cat-button.meowing .eyes-happy,
+.cat-button.meowing .mouth-meow {
+  display: block;
+}
+
+.cat-button.meowing .cat-bell {
+  transform-origin: 130px 160px;
+  animation: bellRing 0.45s ease-in-out;
+}
+
+@keyframes catSquish {
+  0% {
+    transform: scale(1, 1);
+  }
+  28% {
+    transform: scale(1.1, 0.88) translateY(8px);
+  }
+  62% {
+    transform: scale(0.95, 1.07) translateY(-10px);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes bellRing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(16deg);
+  }
+  55% {
+    transform: rotate(-14deg);
+  }
+  80% {
+    transform: rotate(8deg);
+  }
+}
+
+/* 爪印进度提示（初始隐约可见，点一下亮一个） */
+.paw-progress {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+}
+
+.paw-dot {
+  font-size: 16px;
+  opacity: 0.22;
+  filter: grayscale(1);
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s, filter 0.25s;
+}
+
+.paw-dot.active {
+  opacity: 1;
+  filter: grayscale(0) drop-shadow(0 3px 6px rgba(255, 110, 165, 0.45));
+  transform: scale(1.18);
+}
+
+/* 点击飘出的小粒子（爱心/音符/猫爪） */
+.click-particle {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  font-size: 20px;
+  will-change: transform, opacity;
+  animation: particleFly 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(var(--rot));
+  }
+}
+
+/* ===== 分站导航弹窗 ===== */
+.portal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(95, 66, 82, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.25s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.portal-modal {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 28px 24px 26px;
+  border-radius: 28px;
+  background: rgba(255, 250, 253, 0.92);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 24px 60px rgba(255, 110, 165, 0.28);
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.portal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ffd6e8;
+  background: #ffffff;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.portal-close:hover {
+  transform: rotate(90deg) scale(1.06);
+  background: var(--pink);
+  color: #ffffff;
+  border-color: var(--pink);
+}
+
+.portal-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.portal-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffe3f0;
+  color: var(--pink-deep);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.portal-header h2 {
+  font-family: "ZCOOL KuaiLe", "Nunito", "PingFang SC", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.portal-desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* 自适应分站网格（预留多分站扩展） */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.site-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--ink);
+  background: #ffffff;
+  border: 2px solid #ffe0ee;
+  box-shadow: 0 8px 20px rgba(255, 130, 178, 0.12);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s;
+}
+
+.site-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(255, 110, 165, 0.22);
+  border-color: var(--pink);
+}
+
+.site-card[data-theme="sky"] {
+  border-color: #d0efff;
+}
+.site-card[data-theme="sky"]:hover {
+  border-color: #7ccdff;
+}
+
+.site-card[data-theme="mint"] {
+  border-color: #cef6e8;
+}
+.site-card[data-theme="mint"]:hover {
+  border-color: #6ce0b8;
+}
+
+.site-card[data-theme="lavender"] {
+  border-color: #e6d8ff;
+}
+.site-card[data-theme="lavender"]:hover {
+  border-color: #b794ff;
+}
+
+.site-card[data-theme="peach"] {
+  border-color: #ffe3cc;
+}
+.site-card[data-theme="peach"]:hover {
+  border-color: #ffae70;
+}
+
+.site-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.site-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff0f6;
+  font-size: 22px;
+}
+
+.site-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e8fff5;
+  color: #1f9d74;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.site-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.site-desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.site-host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed #ffe0ee;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+/* 预留扩展占位卡 */
+.site-card.coming-soon {
+  border-style: dashed;
+  border-color: #f3c8dc;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  cursor: default;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 152px;
+  color: var(--ink-soft);
+}
+
+.site-card.coming-soon:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: #f3c8dc;
+}
+
+.coming-soon-icon {
+  font-size: 28px;
+  opacity: 0.7;
+}
+
+.coming-soon-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.coming-soon-sub {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* ===== 底部署名 ===== */
+.footer-note {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .top-controls {
+    top: 12px;
+    right: 12px;
+  }
+
+  .pill-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .portal-modal {
+    padding: 24px 18px 20px;
+    border-radius: 24px;
+  }
+}

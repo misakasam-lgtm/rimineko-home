@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你怎么找到这里来了？🐾 | rimineko.top</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- 动态梦幻背景 -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- 右上角小控件：声音开关 & 已解锁后的快捷入口 -->
+  <div class="top-controls">
+    <button id="portalShortcutBtn" class="pill-btn hidden" type="button" aria-label="打开分站导航">
+      <span>🐾</span>
+      <span>分站入口</span>
+    </button>
+    <button id="soundToggleBtn" class="pill-btn" type="button" aria-label="切换声音" title="声音开关">
+      <span id="soundIcon">🔊</span>
+      <span class="sound-label">喵声</span>
+    </button>
+  </div>
+
+  <!-- 主舞台 -->
+  <main class="stage">
+    <header class="hero-header">
+      <h1 class="hero-title" id="heroTitle">你怎么找到这里来了？</h1>
+      <p class="hero-sub" id="heroSub">这里好像只有一只打盹的小猫咪...</p>
+    </header>
+
+    <!-- 互动猫咪区域 -->
+    <section class="cat-area">
+      <div class="speech-bubble" id="speechBubble" role="status" aria-live="polite">
+        <span id="speechText">喵~？</span>
+      </div>
+
+      <button
+        id="catButton"
+        class="cat-button"
+        type="button"
+        aria-label="点击小猫咪"
+        title="戳戳小猫咪~"
+      >
+        <svg
+          class="kawaii-cat"
+          viewBox="0 0 260 250"
+          width="260"
+          height="250"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="furGrad" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="75%" stop-color="#fff7fb" />
+              <stop offset="100%" stop-color="#ffe7f0" />
+            </radialGradient>
+            <linearGradient id="earInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffb3cf" />
+              <stop offset="100%" stop-color="#ff85b3" />
+            </linearGradient>
+            <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff7aa8" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#ff7aa8" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="collarGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff7eb3" />
+              <stop offset="100%" stop-color="#ff99c8" />
+            </linearGradient>
+            <radialGradient id="bellGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#fff3a8" />
+              <stop offset="60%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#f4a261" />
+            </radialGradient>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#ff8fb8" flood-opacity="0.28" />
+            </filter>
+          </defs>
+
+          <!-- 地面柔和阴影 -->
+          <ellipse cx="130" cy="226" rx="76" ry="14" fill="rgba(255, 143, 184, 0.28)" class="cat-shadow" />
+
+          <!-- 摇摆的尾巴 -->
+          <g class="cat-tail">
+            <path
+              d="M 185 196 C 228 192, 242 152, 224 134 C 213 123, 198 134, 206 147 C 212 157, 202 175, 180 179 Z"
+              fill="url(#furGrad)"
+              stroke="#6d4c5b"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </g>
+
+          <!-- 整体猫身与猫头 -->
+          <g class="cat-whole" filter="url(#softShadow)">
+            <!-- 肉嘟嘟的小身体 -->
+            <path
+              d="M 66 154 C 58 192, 74 222, 130 222 C 186 222, 202 192, 194 154 C 188 128, 72 128, 66 154 Z"
+              fill="url(#furGrad)"
+              stroke="#6d4c5b"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+
+            <!-- 小肚皮柔光 -->
+            <ellipse cx="130" cy="186" rx="34" ry="26" fill="#fff0f6" opacity="0.85" />
+
+            <!-- 粉色项圈 + 小金铃铛 -->
+            <path
+              d="M 86 151 Q 130 166 174 151"
+              fill="none"
+              stroke="url(#collarGrad)"
+              stroke-width="10"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 86 151 Q 130 166 174 151"
+              fill="none"
+              stroke="#6d4c5b"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              opacity="0.35"
+            />
+            <g class="cat-bell">
+              <circle cx="130" cy="166" r="10.5" fill="url(#bellGrad)" stroke="#6d4c5b" stroke-width="3" />
+              <circle cx="130" cy="168" r="2.4" fill="#6d4c5b" />
+              <line x1="130" y1="170.5" x2="130" y2="176" stroke="#6d4c5b" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="126.5" cy="162" r="2.2" fill="#ffffff" opacity="0.85" />
+            </g>
+
+            <!-- 两只前爪 -->
+            <g class="cat-paws">
+              <ellipse cx="96" cy="212" rx="18" ry="12" fill="#ffffff" stroke="#6d4c5b" stroke-width="3.6" />
+              <ellipse cx="164" cy="212" rx="18" ry="12" fill="#ffffff" stroke="#6d4c5b" stroke-width="3.6" />
+              <!-- 小肉垫 -->
+              <circle cx="96" cy="213" r="4" fill="#ffa8c9" />
+              <circle cx="89" cy="208" r="2.1" fill="#ffa8c9" />
+              <circle cx="96" cy="206" r="2.1" fill="#ffa8c9" />
+              <circle cx="103" cy="208" r="2.1" fill="#ffa8c9" />
+
+              <circle cx="164" cy="213" r="4" fill="#ffa8c9" />
+              <circle cx="157" cy="208" r="2.1" fill="#ffa8c9" />
+              <circle cx="164" cy="206" r="2.1" fill="#ffa8c9" />
+              <circle cx="171" cy="208" r="2.1" fill="#ffa8c9" />
+            </g>
+
+            <!-- 猫头容器 -->
+            <g class="cat-head">
+              <!-- 左耳 -->
+              <g class="ear ear-left">
+                <path
+                  d="M 70 84 L 58 34 Q 56 24 66 28 L 106 54 Z"
+                  fill="url(#furGrad)"
+                  stroke="#6d4c5b"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <path d="M 72 74 L 66 42 L 94 58 Z" fill="url(#earInner)" />
+              </g>
+
+              <!-- 右耳 -->
+              <g class="ear ear-right">
+                <path
+                  d="M 190 84 L 202 34 Q 204 24 194 28 L 154 54 Z"
+                  fill="url(#furGrad)"
+                  stroke="#6d4c5b"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <path d="M 188 74 L 194 42 L 166 58 Z" fill="url(#earInner)" />
+              </g>
+
+              <!-- 圆滚滚的脸蛋 -->
+              <ellipse
+                cx="130"
+                cy="104"
+                rx="70"
+                ry="56"
+                fill="url(#furGrad)"
+                stroke="#6d4c5b"
+                stroke-width="4"
+              />
+
+              <!-- 额头软萌三道小花纹 -->
+              <path d="M 118 55 Q 116 64 119 68" stroke="#f7b7d2" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M 130 52 Q 130 63 130 70" stroke="#f7b7d2" stroke-width="4.5" stroke-linecap="round" fill="none" />
+              <path d="M 142 55 Q 144 64 141 68" stroke="#f7b7d2" stroke-width="4" stroke-linecap="round" fill="none" />
+
+              <!-- 腮红 -->
+              <ellipse cx="82" cy="116" rx="15" ry="9" fill="url(#blushGrad)" />
+              <ellipse cx="178" cy="116" rx="15" ry="9" fill="url(#blushGrad)" />
+
+              <!-- 正常状态眼睛（可追随光标 + 眨眼） -->
+              <g class="eyes-open">
+                <g class="eye eye-left">
+                  <ellipse cx="101" cy="102" rx="11.5" ry="13" fill="#4a3140" />
+                  <g class="pupil">
+                    <circle cx="97.5" cy="97.5" r="4.2" fill="#ffffff" />
+                    <circle cx="105" cy="107" r="2.1" fill="#ffffff" opacity="0.9" />
+                  </g>
+                </g>
+                <g class="eye eye-right">
+                  <ellipse cx="159" cy="102" rx="11.5" ry="13" fill="#4a3140" />
+                  <g class="pupil">
+                    <circle cx="155.5" cy="97.5" r="4.2" fill="#ffffff" />
+                    <circle cx="163" cy="107" r="2.1" fill="#ffffff" opacity="0.9" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- 开心/喵叫时的弯弯眼 ^ ^ -->
+              <g class="eyes-happy">
+                <path d="M 88 104 Q 101 90 114 104" fill="none" stroke="#4a3140" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M 146 104 Q 159 90 172 104" fill="none" stroke="#4a3140" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <!-- 小粉鼻 -->
+              <path d="M 126 112 Q 130 109 134 112 L 130 116.5 Z" fill="#ff7aa8" />
+
+              <!-- 平时嘴巴 ω -->
+              <g class="mouth-normal">
+                <path
+                  d="M 118 119 Q 124 126 130 119 Q 136 126 142 119"
+                  fill="none"
+                  stroke="#6d4c5b"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </g>
+
+              <!-- 喵叫张嘴 -->
+              <g class="mouth-meow">
+                <path
+                  d="M 121 118 Q 130 115 139 118 Q 139 134 130 134 Q 121 134 121 118 Z"
+                  fill="#ff7aa8"
+                  stroke="#6d4c5b"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <ellipse cx="130" cy="129.5" rx="5.5" ry="3" fill="#ffb3cf" />
+              </g>
+
+              <!-- 胡须 -->
+              <g class="whiskers" stroke="#8a6778" stroke-width="2.6" stroke-linecap="round">
+                <line x1="64" y1="106" x2="40" y2="101" />
+                <line x1="62" y1="115" x2="38" y2="117" />
+                <line x1="66" y1="124" x2="44" y2="131" />
+                <line x1="196" y1="106" x2="220" y2="101" />
+                <line x1="198" y1="115" x2="222" y2="117" />
+                <line x1="194" y1="124" x2="216" y2="131" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+
+      <!-- 隐藏式可爱爪印进度点（点击后逐渐点亮） -->
+      <div class="paw-progress" id="pawProgress" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- 点击5次后弹出的分站入口导航抽屉/卡片 -->
+  <div id="portalBackdrop" class="portal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="portalTitle">
+    <div class="portal-modal">
+      <button id="portalCloseBtn" class="portal-close" type="button" aria-label="关闭导航">✕</button>
+      <div class="portal-header">
+        <span class="portal-tag">✨ 发现秘密通道啦</span>
+        <h2 id="portalTitle">rimineko 分站入口</h2>
+        <p class="portal-desc">选一个想去的窝点吧喵~</p>
+      </div>
+      <div id="portalGrid" class="portal-grid"></div>
+    </div>
+  </div>
+
+  <!-- 底部小彩蛋署名 -->
+  <footer class="footer-note">
+    <span>rimineko.top</span>
+    <span class="dot">·</span>
+    <span>ฅ^•ﻌ•^ฅ</span>
+  </footer>
+
+  <script src="./sites.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
